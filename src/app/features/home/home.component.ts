@@ -34,7 +34,7 @@ import { FirestoreRadioService } from '../../core/services/firestore-radio.servi
           <div class="max-w-md w-full">
 
             <span class="text-teal-600 text-xs tracking-[0.25em] uppercase" style="font-family: 'Lato',sans-serif;">
-              Collezione Storica
+              {{ t.collectionLabel }}
             </span>
 
             <h1 class="mt-5 text-5xl xl:text-6xl font-bold text-stone-900 leading-tight">
@@ -188,7 +188,7 @@ import { FirestoreRadioService } from '../../core/services/firestore-radio.servi
               <div class="text-xs tracking-[0.2em] uppercase text-teal-600">
                 {{ t.address }}
               </div>
-              <div class="mt-1 font-semibold text-stone-800">Mentana, Italia</div>
+              <div class="mt-1 font-semibold text-stone-800">Mentana, {{ country('IT') }}</div>
             </div>
           </div>
         </div>

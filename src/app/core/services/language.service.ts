@@ -11,6 +11,9 @@ export type Language = 'it' | 'en';
  * Contains all text strings for each page and component
  */
 export interface Translations {
+  collectionLabel: string;
+  developedWith: string;
+
   // Photos
   photos: string;
   cover: string;
@@ -125,6 +128,9 @@ export class LanguageService {
   // All translations for all languages (declare first!)
   private translations: Record<Language, Translations> = {
     it: {
+      collectionLabel: 'Collezione Storica',
+      developedWith: 'Realizzato con ❤️ in Angular.',
+
       // Photos
       photos: 'Foto',
       cover: 'Copertina',
@@ -160,7 +166,7 @@ export class LanguageService {
       backToHome: '← Torna alla home',
       back: '← Indietro',
       loading: 'Caricamento...',
-      items: 'items',
+      items: 'radio',
 
       // Home
       museumTitle: 'Riflessi di radio',
@@ -228,6 +234,9 @@ export class LanguageService {
       address: 'Indirizzo'
     },
     en: {
+      collectionLabel: 'Historic collection',
+      developedWith: 'Developed with ❤️ using Angular.',
+
       // Photos
       photos: 'Photos',
       cover: 'Cover',
@@ -356,6 +365,7 @@ export class LanguageService {
   setLanguage(lang: Language): void {
     // Update language signal
     this.languageSignal.set(lang);
+    document.documentElement.lang = lang;
     
     // Update translations according to new language
     this.translationsSignal.set(this.translations[lang]);

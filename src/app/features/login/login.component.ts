@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -29,7 +29,7 @@ import { LanguageService } from '../../core/services/language.service';
             name="email"
             type="email"
             placeholder="{{ t.email }}"
-            [disabled]="loginLoading"
+            [disabled]="loginLoading()"
             class="w-full px-5 py-4 rounded-xl bg-white text-stone-900 border border-stone-300 disabled:cursor-not-allowed disabled:opacity-50"
           >
 
@@ -38,7 +38,7 @@ import { LanguageService } from '../../core/services/language.service';
             name="password"
             type="password"
             placeholder="{{ t.password }}"
-            [disabled]="loginLoading"
+            [disabled]="loginLoading()"
             class="w-full px-5 py-4 rounded-xl bg-white text-stone-900 border border-stone-300 disabled:cursor-not-allowed disabled:opacity-50"
           >
 
@@ -47,12 +47,12 @@ import { LanguageService } from '../../core/services/language.service';
             [disabled]="!canSubmit"
             class="w-full bg-teal-700 hover:bg-teal-800 py-4 rounded-xl text-white font-semibold transition disabled:opacity-50 disabled:cursor-not-allowed"
           >
-            {{ loginLoading ? t.signingIn : t.loginButton }}
+            {{ loginLoading() ? t.signingIn : t.loginButton }}
           </button>
 
-          @if (errorMessage) {
+          @if (errorMessage()) {
             <p class="text-red-600 text-sm text-center">
-              {{ errorMessage }}
+              {{ errorMessage() }}
             </p>
           }
         </form>
@@ -68,16 +68,17 @@ export class LoginComponent {
 
   email = '';
   password = '';
-  loginLoading = false;
+  // signals, so the page updates after the awaited sign-in fails
+  loginLoading = signal(false);
 
-  errorMessage = '';
+  errorMessage = signal('');
 
   protected get t() {
     return this.langService.getTranslations();
   }
 
   get canSubmit() {
-    return !this.loginLoading && this.email.trim() !== '' && this.password.trim() !== '';
+    return !this.loginLoading() && this.email.trim() !== '' && this.password.trim() !== '';
   }
 
   async login() {
@@ -86,8 +87,8 @@ export class LoginComponent {
     }
 
     try {
-      this.loginLoading = true;
-      this.errorMessage = '';
+      this.loginLoading.set(true);
+      this.errorMessage.set('');
 
       await this.authService.login(
         this.email,
@@ -97,9 +98,9 @@ export class LoginComponent {
       await this.router.navigate(['/admin']);
 
     } catch (error) {
-      this.errorMessage = this.t.invalidCredentials;
+      this.errorMessage.set(this.t.invalidCredentials);
     } finally {
-      this.loginLoading = false;
+      this.loginLoading.set(false);
     }
   }
 }

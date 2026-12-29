@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { AsyncPipe } from '@angular/common';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { switchMap } from 'rxjs/operators';
@@ -6,20 +6,43 @@ import { switchMap } from 'rxjs/operators';
 import { FirestoreRadioService } from '../../core/services/firestore-radio.service';
 import { countryName } from '../../core/models/countries';
 import { imageSrcset, imageUrl } from '../../core/models/image';
-import { radioTitle } from '../../core/models/radio';
+import { radioPhotos, radioTitle } from '../../core/models/radio';
+import { LightboxComponent } from '../../shared/lightbox.component';
 import { LanguageService } from '../../core/services/language.service';
 
 @Component({
   selector: 'app-radio-detail',
   standalone: true,
-  imports: [RouterLink, AsyncPipe],
+  imports: [RouterLink, AsyncPipe, LightboxComponent],
   template: `
     @if (radio$ | async; as radio) {
       <div class="min-h-screen bg-teal-50">
 
-        <div class="w-full h-72 sm:h-96 lg:h-[480px] overflow-hidden">
-          <img sizes="(min-width: 1024px) 720px, 100vw" [srcset]="imageSrcset(radio.image, [600, 1000, 1600])" [src]="imageUrl(radio.image, 1000)" [alt]="title(radio)" class="w-full h-full object-contain">
-        </div>
+        @if (photos(radio); as list) {
+          @if (list.length) {
+            <button type="button" (click)="fullScreen.set(true)" [attr.aria-label]="t.enlarge"
+              class="block w-full h-72 sm:h-96 lg:h-[480px] overflow-hidden cursor-zoom-in">
+              <img sizes="(min-width: 1024px) 720px, 100vw" [srcset]="imageSrcset(list[selected()], [600, 1000, 1600])" [src]="imageUrl(list[selected()], 1000)" [alt]="title(radio)" class="w-full h-full object-contain">
+            </button>
+          }
+
+          @if (list.length > 1) {
+            <div class="flex justify-center flex-wrap gap-3 px-4 mt-4">
+              @for (photo of list; track photo) {
+                <button type="button" (click)="selected.set($index)"
+                  class="rounded-xl overflow-hidden border-2 cursor-pointer"
+                  [class.border-teal-700]="selected() === $index"
+                  [class.border-transparent]="selected() !== $index">
+                  <img [src]="imageUrl(photo, 200)" alt="" class="w-16 h-16 object-cover">
+                </button>
+              }
+            </div>
+          }
+
+          @if (fullScreen()) {
+            <app-lightbox [photos]="list" [alt]="title(radio)" [(index)]="selected" (closed)="fullScreen.set(false)" />
+          }
+        }
 
         <div class="max-w-4xl mx-auto px-6 py-14">
 
@@ -84,6 +107,9 @@ export class RadioDetailComponent {
   );
 
   protected title = radioTitle;
+  protected photos = radioPhotos;
+  protected selected = signal(0);
+  protected fullScreen = signal(false);
   protected imageUrl = imageUrl;
   protected imageSrcset = imageSrcset;
 

@@ -11,6 +11,16 @@ export type Language = 'it' | 'en';
  * Contains all text strings for each page and component
  */
 export interface Translations {
+  // Photos
+  photos: string;
+  cover: string;
+  makeCover: string;
+  maxPhotos: string;
+  enlarge: string;
+  close: string;
+  previous: string;
+  next: string;
+
   // Radio form
   brand: string;
   model: string;
@@ -115,6 +125,16 @@ export class LanguageService {
   // All translations for all languages (declare first!)
   private translations: Record<Language, Translations> = {
     it: {
+      // Photos
+      photos: 'Foto',
+      cover: 'Copertina',
+      makeCover: 'Usa come copertina',
+      maxPhotos: 'Massimo 5 foto',
+      enlarge: 'Ingrandisci la foto',
+      close: 'Chiudi',
+      previous: 'Precedente',
+      next: 'Successiva',
+
       // Radio form
       brand: 'Marca',
       model: 'Modello',
@@ -208,6 +228,16 @@ export class LanguageService {
       address: 'Indirizzo'
     },
     en: {
+      // Photos
+      photos: 'Photos',
+      cover: 'Cover',
+      makeCover: 'Make cover',
+      maxPhotos: 'Up to 5 photos',
+      enlarge: 'Enlarge photo',
+      close: 'Close',
+      previous: 'Previous',
+      next: 'Next',
+
       // Radio form
       brand: 'Brand',
       model: 'Model',

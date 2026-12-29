@@ -5,10 +5,15 @@ import { firstValueFrom } from 'rxjs';
 
 import { countryOptions } from '../../core/models/countries';
 import { imageUrl } from '../../core/models/image';
-import { radioTitle } from '../../core/models/radio';
+import { MAX_PHOTOS, radioPhotos, radioTitle } from '../../core/models/radio';
 import { CloudinaryService } from '../../core/services/cloudinary.service';
 import { FirestoreRadioService } from '../../core/services/firestore-radio.service';
 import { LanguageService } from '../../core/services/language.service';
+
+interface Photo {
+  url: string; // Cloudinary address, or a local preview of a new file
+  file?: File;
+}
 
 /** One form for both adding (/admin/new) and editing (/admin/edit/:id) */
 @Component({
@@ -65,15 +70,30 @@ import { LanguageService } from '../../core/services/language.service';
                 </select>
               </label>
 
-              <label class="block">
-                <span class="block text-sm mb-2 text-stone-600">{{ t.photo }}</span>
-                @if (preview() || form.image) {
-                  <img [src]="preview() || imageUrl(form.image, 800)" alt=""
-                    class="w-full h-64 object-contain bg-teal-50 rounded-2xl mb-3">
+              <div>
+                <span class="block text-sm mb-2 text-stone-600">{{ t.photos }} ({{ photos().length }}/{{ maxPhotos }})</span>
+
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 mb-3">
+                  @for (photo of photos(); track photo.url) {
+                    <div class="bg-teal-50 border border-stone-200 rounded-2xl p-2">
+                      <img [src]="photo.file ? photo.url : imageUrl(photo.url, 400)" alt="" class="w-full h-32 object-contain">
+                      <div class="flex items-center justify-between gap-2 mt-2 text-xs">
+                        @if ($first) {
+                          <span class="text-teal-700 font-semibold">{{ t.cover }}</span>
+                        } @else {
+                          <button type="button" (click)="makeCover(photo)" class="text-teal-700 underline cursor-pointer">{{ t.makeCover }}</button>
+                        }
+                        <button type="button" (click)="removePhoto(photo)" class="text-red-700 underline cursor-pointer">{{ t.delete }}</button>
+                      </div>
+                    </div>
+                  }
+                </div>
+
+                @if (photos().length < maxPhotos) {
+                  <input type="file" accept="image/*" multiple (change)="onFilesSelected($event)" [attr.aria-label]="t.photos"
+                    class="w-full px-5 py-4 rounded-2xl bg-white border border-stone-300">
                 }
-                <input type="file" accept="image/*" (change)="onFileSelected($event)"
-                  class="w-full px-5 py-4 rounded-2xl bg-white border border-stone-300">
-              </label>
+              </div>
 
               <div class="flex gap-3">
                 <button type="submit" [disabled]="saving()"
@@ -101,16 +121,15 @@ export class RadioFormComponent implements OnDestroy {
   protected id = inject(ActivatedRoute).snapshot.paramMap.get('id');
   protected state = signal<'loading' | 'ready' | 'notFound'>(this.id ? 'loading' : 'ready');
   protected saving = signal(false);
-  protected preview = signal('');
+  protected photos = signal<Photo[]>([]);
+  protected maxPhotos = MAX_PHOTOS;
   protected oldName = '';
-  private selectedFile: File | null = null;
 
   protected form = {
     brand: '',
     model: '',
     year: null as number | null,
-    country: '',
-    image: ''
+    country: ''
   };
 
   protected imageUrl = imageUrl;
@@ -141,23 +160,42 @@ export class RadioFormComponent implements OnDestroy {
         brand: radio.brand ?? '',
         model: radio.model ?? '',
         year: radio.year ?? null,
-        country: radio.country ?? '',
-        image: radio.image ?? ''
+        country: radio.country ?? ''
       };
+      this.photos.set(radioPhotos(radio).map(url => ({ url })));
       this.state.set('ready');
     } catch {
       this.state.set('notFound');
     }
   }
 
-  onFileSelected(event: Event): void {
-    const file = (event.target as HTMLInputElement).files?.[0];
-    if (!file) {
-      return;
+  onFilesSelected(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    const files = Array.from(input.files ?? []);
+    const free = MAX_PHOTOS - this.photos().length;
+
+    if (files.length > free) {
+      alert(this.t.maxPhotos);
     }
-    URL.revokeObjectURL(this.preview());
-    this.selectedFile = file;
-    this.preview.set(URL.createObjectURL(file));
+
+    const added = files.slice(0, free).map(file => ({ url: URL.createObjectURL(file), file }));
+    this.photos.update(photos => [...photos, ...added]);
+    input.value = '';
+  }
+
+  makeCover(photo: Photo): void {
+    this.photos.update(photos => [photo, ...photos.filter(p => p !== photo)]);
+  }
+
+  removePhoto(photo: Photo): void {
+    this.release(photo);
+    this.photos.update(photos => photos.filter(p => p !== photo));
+  }
+
+  private release(photo: Photo): void {
+    if (photo.file) {
+      URL.revokeObjectURL(photo.url);
+    }
   }
 
   async save(): Promise<void> {
@@ -171,10 +209,10 @@ export class RadioFormComponent implements OnDestroy {
 
     this.saving.set(true);
     try {
-      const image = this.selectedFile
-        ? await this.cloudinaryService.uploadImage(this.selectedFile)
-        : this.form.image;
-      const radio = { ...this.form, brand, model, image };
+      const images = await Promise.all(this.photos().map(photo =>
+        photo.file ? this.cloudinaryService.uploadImage(photo.file) : photo.url
+      ));
+      const radio = { ...this.form, brand, model, images, image: images[0] ?? '' };
 
       if (this.id) {
         await this.radioService.updateRadio(this.id, radio);
@@ -192,6 +230,6 @@ export class RadioFormComponent implements OnDestroy {
   }
 
   ngOnDestroy(): void {
-    URL.revokeObjectURL(this.preview());
+    this.photos().forEach(photo => this.release(photo));
   }
 }

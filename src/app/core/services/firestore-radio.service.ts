@@ -5,6 +5,7 @@ import {
   collection,
   collectionData,
   addDoc,
+  docData,
   deleteDoc,
   doc
 } from '@angular/fire/firestore';
@@ -51,6 +52,14 @@ export class FirestoreRadioService {
       this.radiosCollection,
       radio
     );
+  }
+
+  getRadioById(id: string) {
+
+    return docData(
+      doc(this.firestore, `radios/${id}`),
+      { idField: 'id' }
+    ) as Observable<Radio | undefined>;
   }
 
   async deleteRadio(id: string) {

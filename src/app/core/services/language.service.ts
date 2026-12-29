@@ -79,6 +79,19 @@ export interface Translations {
   language: string;
   italian: string;
   english: string;
+
+  // Founder and contacts
+  founderTitle: string;
+  founderName: string;
+  founderRole: string;
+  founderPassion: string;
+  contactTitle: string;
+  contactDescription: string;
+  contactEmail: string;
+  contactPhone: string;
+  contactAddress: string;
+  phone: string;
+  address: string;
 }
 
 /**
@@ -93,7 +106,7 @@ export class LanguageService {
   private translations: Record<Language, Translations> = {
     it: {
       // Generale
-      appTitle: 'Museo della Radio',
+      appTitle: 'Riflessi di radio',
       museum: 'Tutti i diritti riservati.',
       home: 'Home',
       gallery: 'Galleria',
@@ -104,7 +117,7 @@ export class LanguageService {
       items: 'items',
 
       // Home
-      museumTitle: 'Museo della Radio',
+      museumTitle: 'Riflessi di radio',
       museumSubtitle: 'Un viaggio nel mondo della radio classica e del suono',
       viewGallery: '🎙️ Visualizza galleria',
       contact: 'Contatti',
@@ -159,11 +172,24 @@ export class LanguageService {
       // Lingue
       language: 'Lingua',
       italian: 'Italiano',
-      english: 'English'
+      english: 'English',
+
+      // Founder and contacts
+      founderTitle: 'Il Fondatore',
+      founderName: '[Nome del proprietario]',
+      founderRole: 'Fondatore e Collezionista',
+      founderPassion: '[Scrivi qui la storia della tua passione per le radio: come è iniziata, cosa ti affascina di questi apparecchi e perché hai deciso di condividerla in questo museo.]',
+      contactTitle: 'Contattaci',
+      contactDescription: 'Hai una radio d’epoca o vuoi saperne di più sulla collezione? Scrivici, saremo felici di risponderti.',
+      contactEmail: '[email@esempio.it]',
+      contactPhone: '[+39 000 000 0000]',
+      contactAddress: '[Indirizzo del museo]',
+      phone: 'Telefono',
+      address: 'Indirizzo'
     },
     en: {
       // General
-      appTitle: 'Radio Museum',
+      appTitle: 'Radio Reflections',
       museum: 'All rights reserved.',
       home: 'Home',
       gallery: 'Gallery',
@@ -175,7 +201,7 @@ export class LanguageService {
       items: 'items',
 
       // Home
-      museumTitle: 'Radio Museum',
+      museumTitle: 'Radio Reflections',
       museumSubtitle: 'A journey into the world of classic radio and sound',
       viewGallery: '🎙️ View gallery',
       contact: 'Contact',
@@ -229,7 +255,20 @@ export class LanguageService {
       // Languages
       language: 'Language',
       italian: 'Italiano',
-      english: 'English'
+      english: 'English',
+
+      // Founder and contacts
+      founderTitle: 'The Founder',
+      founderName: '[Owner Name]',
+      founderRole: 'Founder & Collector',
+      founderPassion: '[Write here the story of your passion for radios: how it started, what fascinates you about these devices, and why you decided to share it in this museum.]',
+      contactTitle: 'Get in touch',
+      contactDescription: 'Have a vintage radio or want to know more about the collection? Write to us, we\'ll be happy to answer.',
+      contactEmail: '[email@example.com]',
+      contactPhone: '[+1 000 000 0000]',
+      contactAddress: '[Museum address]',
+      phone: 'Phone',
+      address: 'Address'
     }
   };
 

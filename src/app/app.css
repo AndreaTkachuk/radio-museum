@@ -32,7 +32,7 @@ nav a {
 }
 
 nav a:hover {
-  color: var(--amber-400, #fbbf24);
+  color: #0d9488;
 }
 
 /* Карточки */
@@ -66,8 +66,8 @@ input, textarea {
 
 input:focus, textarea:focus {
   outline: none;
-  border-color: var(--amber-600, #d97706);
-  box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.1);
+  border-color: var(--teal-700, #0f766e);
+  box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.1);
 }
 
 /* Адаптивність */

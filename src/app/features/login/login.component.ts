@@ -11,11 +11,11 @@ import { LanguageService } from '../../core/services/language.service';
   standalone: true,
   imports: [CommonModule, FormsModule],
   template: `
-    <div class="min-h-screen bg-stone-950 flex items-center justify-center p-6">
+    <div class="min-h-screen bg-teal-50 flex items-center justify-center p-6">
 
-      <div class="bg-stone-900 border border-stone-800 rounded-3xl p-10 w-full max-w-md shadow-2xl">
+      <div class="bg-white border border-stone-200 rounded-3xl p-10 w-full max-w-md shadow-lg">
 
-        <h1 class="text-4xl font-bold text-amber-200 text-center mb-8">
+        <h1 class="text-4xl font-bold text-teal-700 text-center mb-8">
           {{ t.loginTitle }}
         </h1>
 
@@ -30,7 +30,7 @@ import { LanguageService } from '../../core/services/language.service';
             type="email"
             placeholder="{{ t.email }}"
             [disabled]="loginLoading"
-            class="w-full px-5 py-4 rounded-xl bg-stone-800 text-white border border-stone-700 disabled:cursor-not-allowed disabled:opacity-50"
+            class="w-full px-5 py-4 rounded-xl bg-white text-stone-900 border border-stone-300 disabled:cursor-not-allowed disabled:opacity-50"
           >
 
           <input
@@ -39,19 +39,19 @@ import { LanguageService } from '../../core/services/language.service';
             type="password"
             placeholder="{{ t.password }}"
             [disabled]="loginLoading"
-            class="w-full px-5 py-4 rounded-xl bg-stone-800 text-white border border-stone-700 disabled:cursor-not-allowed disabled:opacity-50"
+            class="w-full px-5 py-4 rounded-xl bg-white text-stone-900 border border-stone-300 disabled:cursor-not-allowed disabled:opacity-50"
           >
 
           <button
             type="submit"
             [disabled]="!canSubmit"
-            class="w-full bg-amber-700 hover:bg-amber-600 py-4 rounded-xl text-white font-semibold transition disabled:opacity-50 disabled:cursor-not-allowed"
+            class="w-full bg-teal-700 hover:bg-teal-800 py-4 rounded-xl text-white font-semibold transition disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {{ loginLoading ? t.signingIn : t.loginButton }}
           </button>
 
           @if (errorMessage) {
-            <p class="text-red-400 text-sm text-center">
+            <p class="text-red-600 text-sm text-center">
               {{ errorMessage }}
             </p>
           }

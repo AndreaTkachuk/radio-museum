@@ -24,18 +24,18 @@ import { LanguageService } from '../../core/services/language.service';
   ],
 
   template: `
-    <div class="min-h-screen bg-stone-950 text-stone-100 py-12">
+    <div class="min-h-screen bg-teal-50 text-stone-900 py-12">
 
       <div class="container mx-auto px-4">
 
         <div class="flex items-center justify-between mb-10">
 
           <div>
-            <h1 class="text-4xl font-bold text-amber-200">
+            <h1 class="text-4xl font-bold text-teal-700">
               {{ t.adminTitle }}
             </h1>
 
-            <p class="text-stone-400 mt-2">
+            <p class="text-stone-600 mt-2">
               {{ t.adminDescription }}
             </p>
           </div>
@@ -44,14 +44,14 @@ import { LanguageService } from '../../core/services/language.service';
             <button
               (click)="logout()"
               [disabled]="logoutLoading()"
-              class="px-5 py-3 bg-red-700 hover:bg-red-600 disabled:opacity-50 rounded-xl transition"
+              class="px-5 py-3 bg-red-700 hover:bg-red-600 text-white disabled:opacity-50 rounded-xl transition"
             >
               {{ logoutLoading() ? t.signingOut : t.logout }}
             </button>
 
             <a
               routerLink="/"
-              class="px-5 py-3 bg-stone-800 hover:bg-stone-700 rounded-xl transition"
+              class="px-5 py-3 bg-stone-200 hover:bg-stone-300 text-stone-800 rounded-xl transition"
             >
               {{ t.back }}
             </a>
@@ -62,9 +62,9 @@ import { LanguageService } from '../../core/services/language.service';
 
           <!-- FORM -->
 
-          <div class="bg-stone-900 border border-stone-800 rounded-3xl p-8 shadow-2xl">
+          <div class="bg-white border border-stone-200 rounded-3xl p-8 shadow-lg">
 
-            <h2 class="text-2xl font-bold text-amber-100 mb-8">
+            <h2 class="text-2xl font-bold text-teal-700 mb-8">
               {{ t.addNewRadio }}
             </h2>
 
@@ -74,7 +74,7 @@ import { LanguageService } from '../../core/services/language.service';
             >
 
               <div>
-                <label class="block text-sm mb-2 text-stone-300">
+                <label class="block text-sm mb-2 text-stone-600">
                   {{ t.radioName }}
                 </label>
 
@@ -82,13 +82,13 @@ import { LanguageService } from '../../core/services/language.service';
                   [(ngModel)]="form.name"
                   name="name"
                   type="text"
-                  class="w-full px-5 py-4 rounded-2xl bg-stone-800 border border-stone-700 text-white"
+                  class="w-full px-5 py-4 rounded-2xl bg-white border border-stone-300 text-stone-900"
                   [placeholder]="t.radioName"
                 >
               </div>
 
               <div>
-                <label class="block text-sm mb-2 text-stone-300">
+                <label class="block text-sm mb-2 text-stone-600">
                   {{ t.year }}
                 </label>
 
@@ -96,13 +96,13 @@ import { LanguageService } from '../../core/services/language.service';
                   [(ngModel)]="form.year"
                   name="year"
                   type="number"
-                  class="w-full px-5 py-4 rounded-2xl bg-stone-800 border border-stone-700 text-white"
+                  class="w-full px-5 py-4 rounded-2xl bg-white border border-stone-300 text-stone-900"
                   placeholder="1952"
                 >
               </div>
 
               <div>
-                <label class="block text-sm mb-2 text-stone-300">
+                <label class="block text-sm mb-2 text-stone-600">
                   {{ t.description }}
                 </label>
 
@@ -110,13 +110,13 @@ import { LanguageService } from '../../core/services/language.service';
                   [(ngModel)]="form.description"
                   name="description"
                   rows="5"
-                  class="w-full px-5 py-4 rounded-2xl bg-stone-800 border border-stone-700 text-white"
+                  class="w-full px-5 py-4 rounded-2xl bg-white border border-stone-300 text-stone-900"
                   [placeholder]="t.description"
                 ></textarea>
               </div>
 
               <div>
-                <label class="block text-sm mb-2 text-stone-300">
+                <label class="block text-sm mb-2 text-stone-600">
                   {{ t.photoUrl }}
                 </label>
 
@@ -124,12 +124,12 @@ import { LanguageService } from '../../core/services/language.service';
                     type="file"
                     accept="image/*"
                     (change)="onFileSelected($event)"
-                    class="w-full px-5 py-4 rounded-2xl bg-stone-800 border border-stone-700 text-white"
+                    class="w-full px-5 py-4 rounded-2xl bg-white border border-stone-300 text-stone-900"
                   >
               </div>
 
               <div>
-                <label class="block text-sm mb-2 text-stone-300">
+                <label class="block text-sm mb-2 text-stone-600">
                   {{ t.specs }}
                 </label>
 
@@ -137,14 +137,14 @@ import { LanguageService } from '../../core/services/language.service';
                   [(ngModel)]="form.specs"
                   name="specs"
                   type="text"
-                  class="w-full px-5 py-4 rounded-2xl bg-stone-800 border border-stone-700 text-white"
+                  class="w-full px-5 py-4 rounded-2xl bg-white border border-stone-300 text-stone-900"
                   [placeholder]="t.specs"
                 >
               </div>
 
               <button
                 type="submit"
-                class="w-full py-4 bg-amber-700 hover:bg-amber-600 rounded-2xl text-white font-semibold shadow-xl transition"
+                class="w-full py-4 bg-teal-700 hover:bg-teal-800 rounded-full text-white tracking-wide transition"
               >
                 {{ t.addButton }}
               </button>
@@ -153,15 +153,15 @@ import { LanguageService } from '../../core/services/language.service';
 
           <!-- RADIO LIST -->
 
-          <div class="bg-stone-900 border border-stone-800 rounded-3xl p-8 shadow-2xl">
+          <div class="bg-white border border-stone-200 rounded-3xl p-8 shadow-lg">
 
             <div class="flex items-center justify-between mb-8">
 
-              <h2 class="text-2xl font-bold text-amber-100">
+              <h2 class="text-2xl font-bold text-teal-700">
                 {{ t.radioList }}
               </h2>
 
-              <div class="text-sm text-stone-400">
+              <div class="text-sm text-stone-500">
                 {{ (radios$ | async)?.length || 0 }} {{ t.items }}
               </div>
             </div>
@@ -170,7 +170,7 @@ import { LanguageService } from '../../core/services/language.service';
 
               @for (radio of (radios$ | async); track radio.id) {
 
-                <div class="bg-stone-800 border border-stone-700 rounded-2xl p-5 flex gap-4">
+                <div class="bg-teal-50 border border-stone-200 rounded-2xl p-5 flex gap-4">
 
                   <img
                     [src]="radio.image"
@@ -184,29 +184,29 @@ import { LanguageService } from '../../core/services/language.service';
 
                       <div>
 
-                        <h3 class="text-xl font-bold text-white">
+                        <h3 class="text-xl font-bold text-stone-900">
                           {{ radio.name }}
                         </h3>
 
-                        <p class="text-amber-400 text-sm mt-1">
+                        <p class="text-teal-600 text-sm mt-1">
                           {{ radio.year }}
                         </p>
                       </div>
 
                       <button
                         (click)="deleteRadio(radio.id!)"
-                        class="bg-red-700 hover:bg-red-600 px-3 py-2 rounded-xl transition"
+                        class="bg-red-700 hover:bg-red-600 text-white px-3 py-2 rounded-xl transition"
                       >
                         ❌
                       </button>
                     </div>
 
-                    <p class="text-stone-300 text-sm mt-4 leading-relaxed">
+                    <p class="text-stone-600 text-sm mt-4 leading-relaxed">
                       {{ radio.description }}
                     </p>
 
                     @if (radio.specs) {
-                      <div class="mt-4 text-xs text-stone-400">
+                      <div class="mt-4 text-xs text-stone-500">
                         📻 {{ radio.specs }}
                       </div>
                     }

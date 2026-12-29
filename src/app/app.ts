@@ -1,8 +1,9 @@
-import { Component, signal, inject } from '@angular/core';
-import { RouterOutlet, Router, NavigationStart, NavigationEnd, NavigationCancel, NavigationError } from '@angular/router';
+import { Component, inject } from '@angular/core';
+import { RouterOutlet, RouterLink, RouterLinkActive } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { LanguageService, Language } from './core/services/language.service';
-import { RouterLink, RouterLinkActive } from '@angular/router';
+import { AuthService } from './core/services/auth.service';
+import { InactivityService } from './core/services/inactivity.service';
 
 /**
  * Main application component
@@ -18,26 +19,11 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
 export class App {
   // Inject language service for managing languages
   protected langService = inject(LanguageService);
-  protected router = inject(Router);
-  
-  protected adminLoading = signal(false);
+  protected authService = inject(AuthService);
+  // Injected only to start the automatic logout on inactivity
+  private _inactivity = inject(InactivityService);
+
   mobileMenuOpen = false;
-
-  constructor() {
-    this.router.events.subscribe(event => {
-      if (event instanceof NavigationStart && event.url === '/admin') {
-        this.adminLoading.set(true);
-      }
-
-      if (
-        event instanceof NavigationEnd ||
-        event instanceof NavigationCancel ||
-        event instanceof NavigationError
-      ) {
-        this.adminLoading.set(false);
-      }
-    });
-  }
 
   protected get t() {
     return this.langService.getTranslations();

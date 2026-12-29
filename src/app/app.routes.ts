@@ -7,6 +7,10 @@ import { authGuard } from './core/guards/auth.guard';
 export const routes: Routes = [
   { path: '', component: HomeComponent },
   { path: 'gallery', component: GalleryComponent },
+  { path: 'gallery/:id', loadComponent: () =>
+      import('./features/radio-detail/radio-detail.component')
+        .then(m => m.RadioDetailComponent)
+  },
   { path: 'login', loadComponent: () =>
       import('./features/login/login.component')
         .then(m => m.LoginComponent)

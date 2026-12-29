@@ -4,6 +4,7 @@ import { Router, RouterLink } from '@angular/router';
 import { AsyncPipe } from '@angular/common';
 
 import { countryName } from '../../core/models/countries';
+import { imageSrcset, imageUrl } from '../../core/models/image';
 import { radioTitle } from '../../core/models/radio';
 import { FirestoreRadioService } from '../../core/services/firestore-radio.service';
 
@@ -81,7 +82,8 @@ import { LanguageService } from '../../core/services/language.service';
               <div class="bg-teal-50 border border-stone-200 rounded-2xl p-5 flex flex-wrap items-center gap-4">
 
                 <img
-                  [src]="radio.image"
+                  loading="lazy"
+                  [src]="imageUrl(radio.image, 200)"
                   [alt]="title(radio)"
                   class="w-24 h-24 rounded-xl object-cover"
                 >
@@ -141,6 +143,8 @@ export class AdminComponent {
   radios$ = this.radioService.radios$;
   protected logoutLoading = signal(false);
   protected title = radioTitle;
+  protected imageUrl = imageUrl;
+  protected imageSrcset = imageSrcset;
 
   protected get t() {
     return this.langService.getTranslations();

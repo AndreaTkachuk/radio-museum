@@ -3,6 +3,7 @@ import { AsyncPipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 
 import { countryName } from '../../core/models/countries';
+import { imageSrcset, imageUrl } from '../../core/models/image';
 import { radioTitle } from '../../core/models/radio';
 import { LanguageService } from '../../core/services/language.service';
 import { FirestoreRadioService } from '../../core/services/firestore-radio.service';
@@ -19,7 +20,9 @@ import { FirestoreRadioService } from '../../core/services/firestore-radio.servi
 
         <div class="absolute inset-0">
           <img
-            src="assets/images/IMG_6252_senza_sfondo.png"
+            sizes="(min-width: 1024px) 60vw, 100vw"
+            srcset="assets/images/hero-1200.webp 1200w, assets/images/hero-2000.webp 2000w"
+            src="assets/images/hero-1200.webp"
             alt=""
             aria-hidden="true"
             class="w-full h-full object-cover"
@@ -67,7 +70,9 @@ import { FirestoreRadioService } from '../../core/services/firestore-radio.servi
         <div class="relative order-1 lg:order-2 lg:flex-1 h-72 sm:h-96 lg:h-auto overflow-hidden flex items-center justify-center">
           <div class="absolute w-[85%] h-[85%] rounded-full bg-amber-200/40 blur-3xl"></div>
           <img
-            src="assets/images/IMG_6252_senza_sfondo.png"
+            sizes="(min-width: 1024px) 60vw, 100vw"
+            srcset="assets/images/hero-1200.webp 1200w, assets/images/hero-2000.webp 2000w"
+            src="assets/images/hero-1200.webp"
             alt="Vintage Marconi radio"
             class="relative w-full h-full object-contain drop-shadow-2xl"
           >
@@ -130,7 +135,10 @@ import { FirestoreRadioService } from '../../core/services/firestore-radio.servi
                 class="group bg-white rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition duration-300 block"
               >
                 <img
-                  [src]="radio.image"
+                  loading="lazy"
+                  sizes="(min-width: 768px) 33vw, 100vw"
+                  [srcset]="imageSrcset(radio.image)"
+                  [src]="imageUrl(radio.image, 800)"
                   [alt]="title(radio)"
                   class="h-64 w-full object-cover group-hover:scale-105 transition duration-500"
                 >
@@ -194,6 +202,8 @@ export class HomeComponent {
   radios$ = this.radioService.radios$;
 
   protected title = radioTitle;
+  protected imageUrl = imageUrl;
+  protected imageSrcset = imageSrcset;
 
   protected country(code: string) {
     return countryName(code, this.langService.getLanguage());

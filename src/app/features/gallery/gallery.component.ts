@@ -4,6 +4,7 @@ import { RouterLink } from '@angular/router';
 
 import { FirestoreRadioService } from '../../core/services/firestore-radio.service';
 import { countryName } from '../../core/models/countries';
+import { imageSrcset, imageUrl } from '../../core/models/image';
 import { radioTitle } from '../../core/models/radio';
 import { LanguageService } from '../../core/services/language.service';
 
@@ -41,7 +42,10 @@ import { LanguageService } from '../../core/services/language.service';
             >
               <div class="relative overflow-hidden">
                 <img
-                  [src]="radio.image"
+                  loading="lazy"
+                  sizes="(min-width: 1280px) 400px, (min-width: 768px) 50vw, 100vw"
+                  [srcset]="imageSrcset(radio.image)"
+                  [src]="imageUrl(radio.image, 800)"
                   [alt]="title(radio)"
                   class="w-full h-72 object-cover group-hover:scale-105 transition duration-500"
                 >
@@ -89,6 +93,8 @@ export class GalleryComponent {
   radios$ = this.radioService.radios$;
 
   protected title = radioTitle;
+  protected imageUrl = imageUrl;
+  protected imageSrcset = imageSrcset;
 
   protected country(code: string) {
     return countryName(code, this.langService.getLanguage());

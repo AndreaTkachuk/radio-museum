@@ -4,6 +4,7 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 
 import { countryOptions } from '../../core/models/countries';
+import { imageUrl } from '../../core/models/image';
 import { radioTitle } from '../../core/models/radio';
 import { CloudinaryService } from '../../core/services/cloudinary.service';
 import { FirestoreRadioService } from '../../core/services/firestore-radio.service';
@@ -67,7 +68,7 @@ import { LanguageService } from '../../core/services/language.service';
               <label class="block">
                 <span class="block text-sm mb-2 text-stone-600">{{ t.photo }}</span>
                 @if (preview() || form.image) {
-                  <img [src]="preview() || form.image" alt=""
+                  <img [src]="preview() || imageUrl(form.image, 800)" alt=""
                     class="w-full h-64 object-contain bg-teal-50 rounded-2xl mb-3">
                 }
                 <input type="file" accept="image/*" (change)="onFileSelected($event)"
@@ -111,6 +112,8 @@ export class RadioFormComponent implements OnDestroy {
     country: '',
     image: ''
   };
+
+  protected imageUrl = imageUrl;
 
   protected get t() {
     return this.langService.getTranslations();

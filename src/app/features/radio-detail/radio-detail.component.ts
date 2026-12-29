@@ -5,6 +5,7 @@ import { switchMap } from 'rxjs/operators';
 
 import { FirestoreRadioService } from '../../core/services/firestore-radio.service';
 import { countryName } from '../../core/models/countries';
+import { imageSrcset, imageUrl } from '../../core/models/image';
 import { radioTitle } from '../../core/models/radio';
 import { LanguageService } from '../../core/services/language.service';
 
@@ -17,7 +18,7 @@ import { LanguageService } from '../../core/services/language.service';
       <div class="min-h-screen bg-teal-50">
 
         <div class="w-full h-72 sm:h-96 lg:h-[480px] overflow-hidden">
-          <img [src]="radio.image" [alt]="title(radio)" class="w-full h-full object-contain">
+          <img sizes="(min-width: 1024px) 720px, 100vw" [srcset]="imageSrcset(radio.image, [600, 1000, 1600])" [src]="imageUrl(radio.image, 1000)" [alt]="title(radio)" class="w-full h-full object-contain">
         </div>
 
         <div class="max-w-4xl mx-auto px-6 py-14">
@@ -83,6 +84,8 @@ export class RadioDetailComponent {
   );
 
   protected title = radioTitle;
+  protected imageUrl = imageUrl;
+  protected imageSrcset = imageSrcset;
 
   protected country(code: string) {
     return countryName(code, this.langService.getLanguage());

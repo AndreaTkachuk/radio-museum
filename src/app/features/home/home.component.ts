@@ -56,13 +56,14 @@ import { FirestoreRadioService } from '../../core/services/firestore-radio.servi
                 {{ t.viewGallery }}
               </a>
 
-              <a
-                routerLink="/contact"
-                class="border border-stone-300 text-stone-600 hover:border-teal-700 hover:text-teal-700 px-8 py-3.5 text-sm tracking-wide transition duration-300"
+              <button
+                type="button"
+                (click)="contacts.scrollIntoView({ behavior: 'smooth' })"
+                class="cursor-pointer border border-stone-300 text-stone-600 hover:border-teal-700 hover:text-teal-700 px-8 py-3.5 text-sm tracking-wide transition duration-300"
                 style="font-family: 'Lato',sans-serif;"
               >
                 {{ t.contact }}
-              </a>
+              </button>
             </div>
           </div>
         </div>
@@ -166,7 +167,7 @@ import { FirestoreRadioService } from '../../core/services/firestore-radio.servi
       </section>
 
       <!-- CONTACTS -->
-      <section class="py-20">
+      <section #contacts class="py-20 scroll-mt-20">
         <div class="container mx-auto px-6 max-w-3xl text-center">
           <h2 class="text-4xl font-bold text-teal-700">
             {{ t.contactTitle }}

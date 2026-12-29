@@ -72,11 +72,6 @@ input:focus, textarea:focus {
 
 /* Адаптивність */
 @media (max-width: 768px) {
-  nav .flex {
-    flex-direction: column;
-    gap: 0.5rem;
-  }
-
   .grid {
     grid-template-columns: 1fr !important;
   }

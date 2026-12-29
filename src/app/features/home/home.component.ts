@@ -2,6 +2,8 @@ import { Component, inject } from '@angular/core';
 import { AsyncPipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 
+import { countryName } from '../../core/models/countries';
+import { radioTitle } from '../../core/models/radio';
 import { LanguageService } from '../../core/services/language.service';
 import { FirestoreRadioService } from '../../core/services/firestore-radio.service';
 
@@ -129,7 +131,7 @@ import { FirestoreRadioService } from '../../core/services/firestore-radio.servi
               >
                 <img
                   [src]="radio.image"
-                  [alt]="radio.name"
+                  [alt]="title(radio)"
                   class="h-64 w-full object-cover group-hover:scale-105 transition duration-500"
                 >
                 <div class="p-6">
@@ -137,10 +139,10 @@ import { FirestoreRadioService } from '../../core/services/firestore-radio.servi
                     {{ radio.year }}
                   </div>
                   <h3 class="text-2xl font-bold mt-2 text-stone-800">
-                    {{ radio.name }}
+                    {{ title(radio) }}
                   </h3>
-                  <p class="mt-4 text-stone-600 leading-relaxed line-clamp-3">
-                    {{ radio.description }}
+                  <p class="mt-4 text-stone-600">
+                    {{ country(radio.country) }}
                   </p>
                 </div>
               </a>
@@ -190,6 +192,12 @@ export class HomeComponent {
   private radioService = inject(FirestoreRadioService);
 
   radios$ = this.radioService.radios$;
+
+  protected title = radioTitle;
+
+  protected country(code: string) {
+    return countryName(code, this.langService.getLanguage());
+  }
 
   protected get t() {
     return this.langService.getTranslations();

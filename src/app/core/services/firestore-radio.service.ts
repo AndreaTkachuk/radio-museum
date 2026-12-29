@@ -6,26 +6,17 @@ import {
   collectionData,
   addDoc,
   docData,
+  updateDoc,
   deleteDoc,
+  deleteField,
   doc
 } from '@angular/fire/firestore';
 
 import { Observable } from 'rxjs';
 
-export interface Radio {
+import { Radio } from '../models/radio';
 
-  id?: string;
-
-  name: string;
-
-  year: number;
-
-  description: string;
-
-  image: string;
-
-  specs?: string;
-}
+export type RadioData = Omit<Radio, 'id' | 'name'>;
 
 @Injectable({
   providedIn: 'root'
@@ -34,41 +25,35 @@ export class FirestoreRadioService {
 
   private firestore = inject(Firestore);
 
-  private radiosCollection = collection(
-    this.firestore,
-    'radios'
-  );
+  private radiosCollection = collection(this.firestore, 'radios');
 
   radios$ = collectionData(
     this.radiosCollection,
-    {
-      idField: 'id'
-    }
+    { idField: 'id' }
   ) as Observable<Radio[]>;
 
-  async addRadio(radio: Omit<Radio, 'id'>) {
-
-    return addDoc(
-      this.radiosCollection,
-      radio
-    );
+  async addRadio(radio: RadioData) {
+    return addDoc(this.radiosCollection, radio);
   }
 
   getRadioById(id: string) {
-
     return docData(
       doc(this.firestore, `radios/${id}`),
       { idField: 'id' }
     ) as Observable<Radio | undefined>;
   }
 
+  async updateRadio(id: string, radio: RadioData) {
+    return updateDoc(doc(this.firestore, `radios/${id}`), {
+      ...radio,
+      // fields that are no longer used
+      name: deleteField(),
+      description: deleteField(),
+      specs: deleteField()
+    });
+  }
+
   async deleteRadio(id: string) {
-
-    const radioDoc = doc(
-      this.firestore,
-      `radios/${id}`
-    );
-
-    return deleteDoc(radioDoc);
+    return deleteDoc(doc(this.firestore, `radios/${id}`));
   }
 }

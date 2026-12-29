@@ -16,5 +16,15 @@ export const routes: Routes = [
         .then(m => m.LoginComponent)
   },
   { path: 'admin', component: AdminComponent, canActivate: [authGuard] },
+  { path: 'admin/new', loadComponent: () =>
+      import('./features/admin/radio-form.component')
+        .then(m => m.RadioFormComponent),
+    canActivate: [authGuard]
+  },
+  { path: 'admin/edit/:id', loadComponent: () =>
+      import('./features/admin/radio-form.component')
+        .then(m => m.RadioFormComponent),
+    canActivate: [authGuard]
+  },
   { path: '**', redirectTo: '' }
 ];

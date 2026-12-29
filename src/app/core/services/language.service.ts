@@ -11,6 +11,22 @@ export type Language = 'it' | 'en';
  * Contains all text strings for each page and component
  */
 export interface Translations {
+  // Radio form
+  brand: string;
+  model: string;
+  country: string;
+  photo: string;
+  selectCountry: string;
+  edit: string;
+  editRadio: string;
+  save: string;
+  saving: string;
+  cancel: string;
+  brandModelRequired: string;
+  saveError: string;
+  radioNotFound: string;
+  oldName: string;
+
   // General
   appTitle: string;
   museum: string;
@@ -54,17 +70,11 @@ export interface Translations {
   adminTitle: string;
   adminDescription: string;
   addNewRadio: string;
-  radioName: string;
   year: string;
-  description: string;
-  photoUrl: string;
-  specs: string;
   addButton: string;
   radioList: string;
   deleteConfirm: string;
   delete: string;
-  addSuccess: string;
-  nameRequired: string;
   signingOut: string;
 
   // Login
@@ -105,6 +115,22 @@ export class LanguageService {
   // All translations for all languages (declare first!)
   private translations: Record<Language, Translations> = {
     it: {
+      // Radio form
+      brand: 'Marca',
+      model: 'Modello',
+      country: 'Paese',
+      photo: 'Foto',
+      selectCountry: 'Seleziona il paese',
+      edit: 'Modifica',
+      editRadio: 'Modifica radio',
+      save: 'Salva',
+      saving: 'Salvataggio...',
+      cancel: 'Annulla',
+      brandModelRequired: 'Inserire marca e modello',
+      saveError: 'Salvataggio non riuscito',
+      radioNotFound: 'Radio non trovata',
+      oldName: 'Nome precedente',
+
       // Generale
       appTitle: 'Riflessi di radio',
       museum: 'Tutti i diritti riservati.',
@@ -147,17 +173,11 @@ export class LanguageService {
       adminTitle: '⚙️ Pannello admin',
       adminDescription: 'Gestisci la tua collezione di radio',
       addNewRadio: 'Aggiungi nuova radio',
-      radioName: 'Nome',
       year: 'Anno',
-      description: 'Descrizione',
-      photoUrl: 'Collegamento foto',
-      specs: 'Caratteristiche tecniche',
       addButton: '➕ Aggiungi radio',
       radioList: 'Elenco radio',
       deleteConfirm: 'Eliminare questa radio?',
       delete: 'Elimina',
-      addSuccess: '✅ Radio aggiunta!',
-      nameRequired: 'Inserire il nome della radio',
       signingOut: 'Disconnessione...',
 
       // Login
@@ -188,6 +208,22 @@ export class LanguageService {
       address: 'Indirizzo'
     },
     en: {
+      // Radio form
+      brand: 'Brand',
+      model: 'Model',
+      country: 'Country',
+      photo: 'Photo',
+      selectCountry: 'Select a country',
+      edit: 'Edit',
+      editRadio: 'Edit radio',
+      save: 'Save',
+      saving: 'Saving...',
+      cancel: 'Cancel',
+      brandModelRequired: 'Please enter brand and model',
+      saveError: 'Could not save',
+      radioNotFound: 'Radio not found',
+      oldName: 'Previous name',
+
       // General
       appTitle: 'Radio Reflections',
       museum: 'All rights reserved.',
@@ -231,17 +267,11 @@ export class LanguageService {
       adminTitle: '⚙️ Admin panel',
       adminDescription: 'Manage your radio collection',
       addNewRadio: 'Add new radio',
-      radioName: 'Name',
       year: 'Year',
-      description: 'Description',
-      photoUrl: 'Photo URL',
-      specs: 'Technical specs',
       addButton: '➕ Add radio',
       radioList: 'Radio list',
       deleteConfirm: 'Delete this radio?',
       delete: 'Delete',
-      addSuccess: '✅ Radio added!',
-      nameRequired: 'Please enter radio name',
       signingOut: 'Signing out...',
 
       // Login

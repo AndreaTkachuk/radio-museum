@@ -3,6 +3,8 @@ import { AsyncPipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 
 import { FirestoreRadioService } from '../../core/services/firestore-radio.service';
+import { countryName } from '../../core/models/countries';
+import { radioTitle } from '../../core/models/radio';
 import { LanguageService } from '../../core/services/language.service';
 
 @Component({
@@ -40,7 +42,7 @@ import { LanguageService } from '../../core/services/language.service';
               <div class="relative overflow-hidden">
                 <img
                   [src]="radio.image"
-                  [alt]="radio.name"
+                  [alt]="title(radio)"
                   class="w-full h-72 object-cover group-hover:scale-105 transition duration-500"
                 >
                 <div class="absolute top-4 left-4 bg-teal-700 text-white px-4 py-2 rounded-xl text-sm font-semibold shadow-lg">
@@ -50,18 +52,11 @@ import { LanguageService } from '../../core/services/language.service';
 
               <div class="p-7">
                 <h2 class="text-2xl font-bold text-stone-900">
-                  {{ radio.name }}
+                  {{ title(radio) }}
                 </h2>
-                <p class="mt-4 text-stone-600 leading-relaxed line-clamp-3">
-                  {{ radio.description }}
-                </p>
-
-                @if (radio.specs) {
-                  <div class="mt-5 inline-flex items-center gap-2 bg-teal-50 text-stone-700 px-4 py-2 rounded-xl text-sm">
-                    📻 {{ radio.specs }}
-                  </div>
-                }
-
+                <p class="mt-4 text-stone-600">
+                    {{ country(radio.country) }}
+                  </p>
                 <div class="mt-8 w-full border border-teal-700 text-teal-700 group-hover:bg-teal-700 group-hover:text-white py-3 rounded-full tracking-wide text-sm transition text-center">
                   {{ t.details }}
                 </div>
@@ -92,6 +87,12 @@ export class GalleryComponent {
   private langService = inject(LanguageService);
 
   radios$ = this.radioService.radios$;
+
+  protected title = radioTitle;
+
+  protected country(code: string) {
+    return countryName(code, this.langService.getLanguage());
+  }
 
   protected get t() {
     return this.langService.getTranslations();

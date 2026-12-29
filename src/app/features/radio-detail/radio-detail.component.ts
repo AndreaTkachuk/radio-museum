@@ -4,6 +4,8 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import { switchMap } from 'rxjs/operators';
 
 import { FirestoreRadioService } from '../../core/services/firestore-radio.service';
+import { countryName } from '../../core/models/countries';
+import { radioTitle } from '../../core/models/radio';
 import { LanguageService } from '../../core/services/language.service';
 
 @Component({
@@ -15,7 +17,7 @@ import { LanguageService } from '../../core/services/language.service';
       <div class="min-h-screen bg-teal-50">
 
         <div class="w-full h-72 sm:h-96 lg:h-[480px] overflow-hidden">
-          <img [src]="radio.image" [alt]="radio.name" class="w-full h-full object-contain">
+          <img [src]="radio.image" [alt]="title(radio)" class="w-full h-full object-contain">
         </div>
 
         <div class="max-w-4xl mx-auto px-6 py-14">
@@ -28,48 +30,36 @@ import { LanguageService } from '../../core/services/language.service';
             {{ t.backToHome }}
           </a>
 
-          <div class="grid lg:grid-cols-[1fr_320px] gap-12 items-start">
+          <div class="text-teal-600 text-xs tracking-[0.25em] uppercase mb-4" style="font-family: 'Lato',sans-serif;">
+            {{ radio.year }}
+          </div>
+          <h1 class="text-5xl font-bold text-stone-900 leading-tight">
+            {{ title(radio) }}
+          </h1>
+          <div class="mt-5 w-14 h-px bg-teal-600"></div>
 
-            <div>
-              <div class="text-teal-600 text-xs tracking-[0.25em] uppercase mb-4" style="font-family: 'Lato',sans-serif;">
-                {{ radio.year }}
-              </div>
-              <h1 class="text-5xl font-bold text-stone-900 leading-tight">
-                {{ radio.name }}
-              </h1>
-              <div class="mt-5 w-14 h-px bg-teal-600"></div>
-              <p class="mt-8 text-stone-600 text-lg leading-9 font-light" style="font-family: 'Lato',sans-serif;">
-                {{ radio.description }}
-              </p>
-            </div>
-
-            <div class="bg-white border border-stone-200 rounded-2xl p-8 shadow-sm">
-              <h2 class="text-lg font-bold text-teal-700 mb-6">
-                {{ t.specs }}
-              </h2>
-
-              <dl class="space-y-4" style="font-family: 'Lato',sans-serif;">
-                <div class="flex flex-col gap-1">
-                  <dt class="text-xs tracking-widest uppercase text-stone-400">{{ t.year }}</dt>
-                  <dd class="text-2xl font-bold text-stone-900">{{ radio.year }}</dd>
+          <div class="mt-8 bg-white border border-stone-200 rounded-2xl p-8 shadow-sm">
+            <dl class="grid sm:grid-cols-2 gap-6" style="font-family: 'Lato',sans-serif;">
+              @for (field of [
+                [t.brand, radio.brand],
+                [t.model, radio.model],
+                [t.year, radio.year],
+                [t.country, country(radio.country)]
+              ]; track $index) {
+                <div>
+                  <dt class="text-xs tracking-widest uppercase text-stone-400">{{ field[0] }}</dt>
+                  <dd class="text-2xl font-bold text-stone-900">{{ field[1] || '—' }}</dd>
                 </div>
+              }
+            </dl>
 
-                @if (radio.specs) {
-                  <div class="pt-4 border-t border-stone-100">
-                    <dt class="text-xs tracking-widest uppercase text-stone-400 mb-2">{{ t.specs }}</dt>
-                    <dd class="text-stone-700 leading-relaxed text-sm">{{ radio.specs }}</dd>
-                  </div>
-                }
-              </dl>
-
-              <a
-                routerLink="/gallery"
-                class="mt-8 block text-center border border-teal-700 text-teal-700 hover:bg-teal-700 hover:text-white px-6 py-3 rounded-full text-sm tracking-wide transition"
-                style="font-family: 'Lato',sans-serif;"
-              >
-                {{ t.back }}
-              </a>
-            </div>
+            <a
+              routerLink="/gallery"
+              class="mt-8 block text-center border border-teal-700 text-teal-700 hover:bg-teal-700 hover:text-white px-6 py-3 rounded-full text-sm tracking-wide transition"
+              style="font-family: 'Lato',sans-serif;"
+            >
+              {{ t.back }}
+            </a>
           </div>
         </div>
       </div>
@@ -91,6 +81,12 @@ export class RadioDetailComponent {
   radio$ = this.route.paramMap.pipe(
     switchMap(params => this.radioService.getRadioById(params.get('id')!))
   );
+
+  protected title = radioTitle;
+
+  protected country(code: string) {
+    return countryName(code, this.langService.getLanguage());
+  }
 
   protected get t() {
     return this.langService.getTranslations();
